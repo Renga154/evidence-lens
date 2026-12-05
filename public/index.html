@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Lens — calibration &amp; evidence for prediction markets</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='%237ee0b8' stroke-width='3'/%3E%3Cline x1='21' y1='21' x2='28' y2='28' stroke='%237ee0b8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>Evidence Lens</h1>
+    <p class="tagline">Before you trust a prediction-market price, see how its prices have held up — and what evidence sits behind it.</p>
+    <p class="pill" id="provenance-pill">Corpus: Delphi (Gensyn) · Dec 4, 2026 snapshot · Non-Solana source data · Prediction Markets track (no perps)</p>
+    <nav>
+      <a href="#markets">Markets</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#calibration">Calibration</a>
+      <a href="#about">About &amp; provenance</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="stats" class="stats" aria-label="Headline numbers"></section>
+
+  <section id="markets">
+    <h2>Markets <span class="sub" id="market-count"></span></h2>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search questions…" aria-label="Search questions">
+      <select id="f-category" aria-label="Filter by category"><option value="">All categories</option></select>
+      <select id="f-status" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option value="open">Open</option>
+        <option value="settled">Settled</option>
+        <option value="awaiting_settlement">Awaiting settlement</option>
+        <option value="canceled">Canceled</option>
+      </select>
+      <label class="chip-toggle"><input type="checkbox" id="f-trail"> With evidence trail only</label>
+    </div>
+    <div class="table-scroll">
+      <table id="market-table">
+        <thead><tr>
+          <th>Question</th><th>Category</th><th>Yes</th><th>Distance from 50%</th>
+          <th>Status</th><th>Evidence cutoff</th><th>Artefacts</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">“Distance from 50%” is exactly that — how far the market's Yes price sits from a coin flip. It is <strong>not</strong> an edge estimate: we have no independent forecast model, and this column must not be read as expected profit.</p>
+  </section>
+
+  <section id="evidence">
+    <h2>Evidence trail</h2>
+    <div class="track-strip" id="track-strip"></div>
+    <p class="note">Pick a market in the list above (or here) to inspect its resolution criteria, named data sources, evidence items, draft history and the actual review verdicts our agent received.</p>
+    <select id="evidence-market" aria-label="Choose a market to inspect"></select>
+    <div id="evidence-detail"></div>
+  </section>
+
+  <section id="calibration">
+    <h2>Calibration</h2>
+    <div id="calibration-body"></div>
+  </section>
+
+  <section id="about">
+    <h2>About &amp; provenance</h2>
+    <div id="about-body"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Evidence Lens — built for the Solana Perps &amp; Prediction Markets Hackathon (Dec 2026). Static snapshot data; no trading, no wallet, no live feed. See <a href="#about">provenance</a>.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
