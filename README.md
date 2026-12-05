@@ -13,7 +13,7 @@ Evidence Lens is an evidence & calibration audit layer for prediction markets. F
 ## Repository & live demo
 
 - **Code:** https://github.com/Renga154/evidence-lens (public; pushed 2026-12-05)
-- **Live demo:** the dashboard is the static `public/` folder. GitHub Pages serves it once Pages is enabled in the repo (**Settings → Pages → Source: Deploy from a branch → Branch: `main`, folder `/(root)`**); the dashboard then lives at `https://renga154.github.io/evidence-lens/public/`. (The Actions workflow in `.github/workflows/` could not be pushed — the GitHub App has no workflows permission — so branch deployment is the route.)
+- **Live demo:** https://renga154.github.io/evidence-lens/public/ — GitHub Pages, deployed from the `main` branch (folder `/(root)`; the dashboard is the static `public/` folder). Verified live 2026-12-05: page and all assets return 200, and the served `data/markets.json` is byte-identical to this repo's file (its SHA-256 is the one timestamped in the devnet attestation below). (The Actions workflow in `.github/workflows/` could not be pushed — the GitHub App has no workflows permission — so branch deployment is the route.)
 
 ## Live data honesty (read first)
 
