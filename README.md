@@ -10,6 +10,11 @@ Scoped strictly to the **Prediction Markets** half of the Solana Perps & Predict
 
 Evidence Lens is an evidence & calibration audit layer for prediction markets. For each market it shows the resolution criteria, the named data sources, the evidence trail behind the price (claims, drafts, and the actual review verdicts an evidence agent received), and — for settled markets — how the market's snapshot price scored against the outcome.
 
+## Repository & live demo
+
+- **Code:** https://github.com/Renga154/evidence-lens (public; pushed 2026-12-05)
+- **Live demo:** the dashboard is the static `public/` folder. GitHub Pages serves it once Pages is enabled in the repo (**Settings → Pages → Source: Deploy from a branch → Branch: `main`, folder `/(root)`**); the dashboard then lives at `https://renga154.github.io/evidence-lens/public/`. (The Actions workflow in `.github/workflows/` could not be pushed — the GitHub App has no workflows permission — so branch deployment is the route.)
+
 ## Live data honesty (read first)
 
 - The corpus shown is a **static snapshot of 2026-12-04** from **Delphi (Gensyn)** markets — **not Solana data, not live**. Delphi is the corpus that publishes resolution criteria, data sources and machine-judged evidence verdicts together, which is why the prototype is proven on it.
@@ -92,7 +97,7 @@ The pipeline (Python stdlib only) converts the source artefacts — 73-market sc
 public/index.html   public/styles.css   public/app.js   public/data/markets.json
 scripts/build_data.py        # offline converter (stdlib)
 tests/test_data.py           # checks on the generated JSON
-.github/workflows/pages.yml  # GitHub Pages deploy of public/
+.github/workflows/pages.yml  # Pages (Actions) variant — local only; GitHub copy uses branch deployment (see above)
 ```
 
 No trading, no wallet connection, no capital, no credentials anywhere in this project.
